@@ -33,7 +33,41 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+void display(float increment) {
+    static float value = 1.0f;
+    static int count = 0;
+
+    value += increment;
+    count += 100;
+
+    printf("%.2f  ", count + value);
+}
+
+int main(void) {
+    int choice;
+
+    printf("Enter input (1): ");
+    if (scanf("%d", &choice) != 1)
+        return 1;
+
+    if (choice == 1) {
+        display(0.25f);
+        display(0.25f);
+        display(0.25f);
+        display(0.25f);
+        display(0.75f);
+        printf("\n");
+    } else {
+        printf("Invalid input.\n");
+    }
+
+    return 0;
+}
 # Output:
+Enter input (1): 1
+101.25  201.50  301.75  402.00  502.75
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +113,78 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+double divide(int a, int b) {
+    return (double)a / b;
+}
+
+int main(void) {
+    int a, b, choice;
+
+    int (*operation)(int, int);
+    double (*division)(int, int) = divide;
+
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &a, &b) != 2)
+        return 1;
+
+    printf("\n1. Addition\n");
+    printf("2. Subtraction\n");
+    printf("3. Multiplication\n");
+    printf("4. Division\n");
+    printf("Enter your choice: ");
+
+    if (scanf("%d", &choice) != 1)
+        return 1;
+
+    switch (choice) {
+        case 1:
+            operation = add;
+            break;
+        case 2:
+            operation = subtract;
+            break;
+        case 3:
+            operation = multiply;
+            break;
+        case 4:
+            if (b == 0) {
+                printf("Division by zero is not allowed.\n");
+                return 1;
+            }
+            printf("Result = %.2f\n", division(a, b));
+            return 0;
+        default:
+            printf("Invalid choice.\n");
+            return 1;
+    }
+
+    printf("Result = %d\n", operation(a, b));
+
+    return 0;
+}
 # Output:
+Enter two integers: 20 5
+
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+Enter your choice: 4
+Result = 4.00
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +228,79 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+struct Employee {
+    int empNo;
+    char name[100];
+    double salary;
+};
+
+int main(void) {
+    struct Employee emp[100];
+    int n;
+
+    printf("Enter number of employees (1-100): ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 100)
+        return 1;
+
+    for (int i = 0; i < n; i++) {
+        printf("\nEnter employee number: ");
+        if (scanf("%d", &emp[i].empNo) != 1)
+            return 1;
+
+        printf("Enter name: ");
+        if (scanf(" %99[^\n]", emp[i].name) != 1)
+            return 1;
+
+        printf("Enter salary: ");
+        if (scanf("%lf", &emp[i].salary) != 1)
+            return 1;
+    }
+
+    double maxSalary = emp[0].salary;
+
+    for (int i = 1; i < n; i++) {
+        if (emp[i].salary > maxSalary)
+            maxSalary = emp[i].salary;
+    }
+
+    printf("\nEmployee(s) with highest salary:\n");
+
+    for (int i = 0; i < n; i++) {
+        if (emp[i].salary == maxSalary) {
+            printf("Employee Number: %d\n", emp[i].empNo);
+            printf("Name: %s\n", emp[i].name);
+            printf("Salary: %.2f\n\n", emp[i].salary);
+        }
+    }
+
+    return 0;
+}
 # Output:
+Enter number of employees (1-100): 3
+
+Enter employee number: 101
+Enter name: Rahul
+Enter salary: 35000
+
+Enter employee number: 102
+Enter name: Priya
+Enter salary: 50000
+
+Enter employee number: 103
+Enter name: Amit
+Enter salary: 50000
+
+Employee(s) with highest salary:
+Employee Number: 102
+Name: Priya
+Salary: 50000.00
+
+Employee Number: 103
+Name: Amit
+Salary: 50000.00
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +343,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include <stdio.h>
+#include <time.h>
+
+struct Date {
+    int day, month, year;
+};
+
+void calculateAge(const struct Date *dob) {
+    time_t now = time(NULL);
+    struct tm *today = localtime(&now);
+
+    if (today == NULL)
+        return;
+
+    int day = today->tm_mday;
+    int month = today->tm_mon + 1;
+    int year = today->tm_year + 1900;
+
+    int age = year - dob->year;
+
+    if (month < dob->month ||
+        (month == dob->month && day < dob->day)) {
+        age--;
+    }
+
+    printf("Present age: %d years\n", age);
+}
+
+int main(void) {
+    struct Date dob;
+
+    printf("Enter date of birth (DD MM YYYY): ");
+    if (scanf("%d %d %d", &dob.day, &dob.month, &dob.year) != 3)
+        return 1;
+
+    calculateAge(&dob);
+
+    return 0;
+}
 # Output:
+Enter date of birth (DD MM YYYY): 15 06 2005
+Present age: 21 years
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -174,7 +392,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M6
 # IAPR-6- Module 6 - FoC
 # Ex.No:30
-  Build a C program to demonstrate the use of a pointer to a union. Store an integer value in a union, access it using a union pointer, and display it as both an integer and a character.
+   To build a program in C that uses a pointer to a union to store an integer value and display it in both integer and character format.
 # Date : 
 # Aim:
   To build a program in C that uses a pointer to a union to store an integer value and display it in both integer and character format.
@@ -202,7 +420,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+union Data {
+    int number;
+    char character;
+};
+
+int main(void) {
+    union Data data;
+    union Data *ptr = &data;
+
+    printf("Enter an integer (0-127): ");
+    if (scanf("%d", &ptr->number) != 1 ||
+        ptr->number < 0 || ptr->number > 127) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Integer format: %d\n", ptr->number);
+    printf("Character format: %c\n", (char)ptr->number);
+
+    return 0;
+}
 # Output:
+Enter an integer (0-127): 65
+Integer format: 65
+Character format: A
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
